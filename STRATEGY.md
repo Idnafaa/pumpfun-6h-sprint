@@ -48,3 +48,18 @@ net) and on this window's coins. The final window is fresh 6h data, so the
 robust properties are what should carry over: tiny first buys, adds only
 into strength, tight stops, banking two-thirds at 2x, and a cash reserve so
 exits can always pay their fee.
+
+## Variant choice: the submitted build is the robust one, not the top dev score
+- High-variance variant (stake 2.5, adds 0.65, bank 67% at 2x, stop −20%,
+  first buy 0.03): local sim +7.84 SOL mean, grade-local +8.23, DD 0.35.
+  Stress (6 rebuilt windows): median −1.50, p10 −7.60, p90 +0.81, 4 of 6
+  lost money. The dev edge leans on this window's particular coins.
+- Submitted variant (stake 1.5, adds 0.5, bank 50% at 1.5x, stop −15%,
+  first buy 0.02): local sim +4.06 SOL mean (worst +3.18), grade-local
+  +4.13, DD 0.17. Stress: median −0.03, p10 −2.86, p90 +1.42, 3 of 6
+  positive, worst rebuilt window −2.86 instead of −7.60.
+- The final grade runs on fresh 6h data, not the dev window, so the stress
+  distribution — where the submitted variant dominates at every quantile
+  and keeps far more drawdown headroom under the 0.50 guardrail — is the
+  deciding evidence, not the dev point score. Both variants are profitable
+  on dev (dev_profitable gate: net > 0) and meet the guardrails.
